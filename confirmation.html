@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Vehicles | Booking Confirmation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+  :root{ --bg:#071428; --panel:#082a33; --text:#e6f6f5; --muted:#9fc9cc; --accent:#00b894; }
+    body{ margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif }
+    .navbar{ background:#666363 !important }
+    .navbar .nav-link, .navbar .navbar-brand{ color:var(--text) !important; font-weight:600 }
+    .container{ max-width:900px }
+    .letter{ background:var(--panel); padding:2rem; border-radius:12px; border:1px solid #222 }
+    .muted{ color:var(--muted) }
+    .ref{ background:#111; padding:.25rem .6rem; border-radius:8px; border:1px solid #2a2a2a }
+    @media print{ .no-print{ display:none !important } body{ background:#fff; color:#000 } .letter{ background:#fff; border:none } }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm no-print">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">E-Vehicles</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="e-vehicles.html">E-Vehicles</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="mb-4 text-center">
+        <h1 class="mb-0">Booking Confirmation</h1>
+        <p class="muted">Your booking request details</p>
+      </div>
+
+      <div id="letter" class="letter">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h5 class="mb-1">E-Vehicles</h5>
+            <div class="muted">89, patti street, 3rd cross, Sivakasi</div>
+            <div class="muted">+91 95007 81257 • abithamizha@gmail.com</div>
+          </div>
+          <div class="text-end">
+            <div class="muted">Date</div>
+            <strong id="createdAt"></strong>
+            <div class="mt-2">Reference: <span id="ref" class="ref"></span></div>
+          </div>
+        </div>
+
+        <h4 class="mb-3">Confirmation</h4>
+        <p id="intro" class="muted">Thank you for booking with E-Vehicles. Below are the details we received for your booking request.</p>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <strong>Name</strong>
+            <div id="c-name" class="muted"></div>
+          </div>
+          <div class="col-md-6">
+            <strong>Email</strong>
+            <div id="c-email" class="muted"></div>
+          </div>
+          <div class="col-md-6">
+            <strong>Phone</strong>
+            <div id="c-phone" class="muted"></div>
+          </div>
+          <div class="col-md-6">
+            <strong>Vehicle</strong>
+            <div id="c-vehicle" class="muted"></div>
+          </div>
+          <div class="col-md-4">
+            <strong>Date</strong>
+            <div id="c-date" class="muted"></div>
+          </div>
+          <div class="col-md-4">
+            <strong>Time</strong>
+            <div id="c-time" class="muted"></div>
+          </div>
+          <div class="col-md-4">
+            <strong>Slot</strong>
+            <div id="c-duration" class="muted"></div>
+          </div>
+          <div class="col-12">
+            <strong>Pickup / Address</strong>
+            <div id="c-address" class="muted"></div>
+          </div>
+          <div class="col-12">
+            <strong>Notes</strong>
+            <div id="c-notes" class="muted"></div>
+          </div>
+        </div>
+
+        <div class="border-top pt-3 mt-3">
+          <p class="small muted">This confirmation is a receipt of your request. Our team will review availability and contact you to confirm the booking. Please keep the reference handy.</p>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2 justify-content-end no-print">
+        <button id="printBtn" class="btn btn-outline-light"><i class="bi bi-printer"></i> Print</button>
+        <a id="doneBtn" class="btn btn-accent" href="index.html">Done</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pt-5 pb-4 bg-black text-white border-top mt-5 no-print">
+    <div class="container text-center small">© <span id="year"></span> E-Vehicles — Made with ❤ for Environment Friendly</div>
+  </footer>
+
+  <script>
+    // helper parse query params
+    function paramsToObj(){ const p = new URLSearchParams(location.search); const obj = {}; for(const [k,v] of p.entries()) obj[k]=v; return obj; }
+
+    function getLastBooking(){ try{ const arr = JSON.parse(localStorage.getItem('ev_bookings')||'[]'); if(!arr || arr.length===0) return null; return arr[arr.length-1]; }catch(e){ return null; } }
+
+    function fill(details){
+      const now = new Date(); document.getElementById('createdAt').textContent = now.toLocaleString();
+      const ref = details.ref || ('EV' + String(now.getTime()).slice(-6)); document.getElementById('ref').textContent = ref;
+      document.getElementById('c-name').textContent = details.name || '-';
+      document.getElementById('c-email').textContent = details.email || '-';
+      document.getElementById('c-phone').textContent = details.phone || '-';
+      document.getElementById('c-vehicle').textContent = details.vehicle || '-';
+      document.getElementById('c-date').textContent = details.date || '-';
+      document.getElementById('c-time').textContent = details.time || '-';
+      document.getElementById('c-duration').textContent = details.duration || '-';
+      document.getElementById('c-address').textContent = details.address || '-';
+      document.getElementById('c-notes').textContent = details.notes || '-';
+
+      // record confirmation to localStorage for history
+      try{
+        const cnf = JSON.parse(localStorage.getItem('ev_confirmations')||'[]'); cnf.push(Object.assign({ ref: ref, createdAt: now.toISOString() }, details)); localStorage.setItem('ev_confirmations', JSON.stringify(cnf));
+      }catch(e){ /* ignore */ }
+    }
+
+    (function(){
+      const q = paramsToObj();
+      if(Object.keys(q).length){
+        // map common param names to fields
+        const details = {
+          name: q.name || q['b-name'] || q['b_name'] || q.customer || '',
+          email: q.email || q['b-email'] || q['b_email'] || '',
+          phone: q.phone || q['b-phone'] || '',
+          vehicle: q.vehicle || q['b-vehicle'] || '',
+          date: q.date || q['b-date'] || '',
+          time: q.time || q['b-time'] || '',
+          duration: q.duration || q['b-duration'] || '',
+          address: q.address || q['b-address'] || '',
+          notes: q.notes || q['b-notes'] || '',
+          ref: q.ref || ''
+        };
+        fill(details);
+      } else {
+        const last = getLastBooking();
+        if(last){
+          // last may only have name,email,vehicle,date — show what we have
+          fill({ name: last.name, email: last.email, phone: last.phone, vehicle: last.vehicle, date: last.date, time: last.time, duration: last.duration, address: last.address, notes: last.notes });
+        } else {
+          // nothing found
+          fill({ name: '', email: '', phone:'', vehicle:'', date:'', time:'', duration:'', address:'', notes:'' });
+          document.getElementById('intro').textContent = 'No booking details found. If you just made a booking, return to the Booking page and submit again.';
+        }
+      }
+    })();
+
+    document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+    const y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

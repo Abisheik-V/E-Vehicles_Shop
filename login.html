@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Vehicles | Login / Signup</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+  :root{ --bg:#071428; --panel:#082a33; --text:#e6f6f5; --muted:#9fc9cc; --accent:#00b894; }
+    *{box-sizing:border-box}
+    body{ margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif }
+    html,body{ overflow-x:hidden }
+    .navbar{ background:#666363 !important }
+    .navbar .nav-link, .navbar .navbar-brand{ color:var(--text) !important; font-weight:600 }
+    .nav-link:hover{ color:var(--accent) !important }
+    .hero{ min-height:26vh; display:grid; place-items:center; text-align:center; background: linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,.55)), url('assets/photos/cool-motorcycle-outdoors.jpg') center/cover no-repeat }
+    .card{ background:var(--panel); color:var(--text); border:1px solid #222; border-radius:12px }
+    .form-control, .form-select{ background:#0b0b0b; color:var(--text); border:1px solid #2a2a2a }
+    .form-control::placeholder{ color:#7d7d7d }
+    footer a{ color:#ffffff; text-decoration:none }
+    footer a:hover{ color:var(--accent) }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">E-Vehicles</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="e-vehicles.html">E-Vehicles</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+           <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login/Signup</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container" data-aos="fade-up">
+      <h1>Login / Signup</h1>
+      <p>Demo authentication (client-side only). Use signup to create a demo account, then login.</p>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="card p-4">
+            <ul class="nav nav-tabs" id="authTabs" role="tablist">
+              <li class="nav-item" role="presentation"><button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab">Login</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" id="signup-tab" data-bs-toggle="tab" data-bs-target="#signup" type="button" role="tab">Signup</button></li>
+            </ul>
+            <div class="tab-content mt-3">
+              <div class="tab-pane fade show active" id="login" role="tabpanel">
+                <form id="loginForm">
+                  <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input id="loginEmail" type="email" class="form-control" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input id="loginPassword" type="password" class="form-control" required>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-accent" type="submit">Login</button>
+                    <button type="button" id="forgotBtn" class="btn btn-outline-secondary">Forgot password</button>
+                  </div>
+                  <div id="loginAlert" class="mt-3"></div>
+                </form>
+              </div>
+
+              <div class="tab-pane fade" id="signup" role="tabpanel">
+                <form id="signupForm">
+                  <div class="mb-3">
+                    <label class="form-label">Full name</label>
+                    <input id="signupName" type="text" class="form-control" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input id="signupEmail" type="email" class="form-control" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input id="signupPassword" type="password" class="form-control" required>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-accent" type="submit">Create account</button>
+                  </div>
+                  <div id="signupAlert" class="mt-3"></div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 text-center small text-muted">This demo stores accounts in your browser only. Do not use real passwords.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pt-5 pb-4 bg-black text-white border-top">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <a class="navbar-brand d-flex align-items-center gap-2 mb-2" href="index.html">
+            <i class="bi bi-motorcycle" aria-hidden="true"></i>
+            Motor<span class="brand-dot">Bikes</span>
+          </a>
+          <p class="small">Licensed E-vehicles dealer. Genuine products. Fast delivery.</p>
+          <div class="d-flex gap-3">
+            <a href="#" aria-label="Twitter" class="fs-5"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Instagram" class="fs-5"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook" class="fs-5"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white">Shop</h6>
+          <ul class="list-unstyled small">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="E-vehicles.html">E-Vehicles</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white">Company</h6>
+          <ul class="list-unstyled small">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-4">
+          <h6 class="text-white">Customer Support</h6>
+          <ul class="list-unstyled small">
+            <li><i class="bi bi-whatsapp"></i> +91 95007 81257</li>
+            <li><i class="bi bi-envelope"></i> abithamizha@gmail.com</li>
+            <li><i class="bi bi-geo-alt"></i> 89, patti street, 3rd cross, Sivakasi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between pt-3 mt-3 border-top small">
+        <span>© <span id="year"></span> E-Vehicles </span>
+        <span> Made with ❤ for Environment Friendly</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true });
+    const y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
+
+    // Simple client-side auth demo using localStorage
+    function getUsers(){ try{ return JSON.parse(localStorage.getItem('ev_users')||'[]'); }catch(e){ return []; } }
+    function saveUsers(u){ localStorage.setItem('ev_users', JSON.stringify(u)); }
+
+    const signupForm = document.getElementById('signupForm');
+    const signupAlert = document.getElementById('signupAlert');
+    signupForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('signupName');
+      const email = document.getElementById('signupEmail');
+      const pw = document.getElementById('signupPassword');
+      if(!name.value.trim() || !email.value.trim() || !pw.value){ signupAlert.innerHTML = '<div class="alert alert-danger">Please fill all fields.</div>'; return; }
+      const users = getUsers();
+      if(users.find(u=>u.email.toLowerCase()===email.value.trim().toLowerCase())){ signupAlert.innerHTML = '<div class="alert alert-warning">An account with this email already exists.</div>'; return; }
+      users.push({ name: name.value.trim(), email: email.value.trim().toLowerCase(), password: pw.value });
+      saveUsers(users);
+      signupAlert.innerHTML = '<div class="alert alert-success">Account created. You can now login.</div>';
+      signupForm.reset();
+      // switch to login tab
+      const loginTab = new bootstrap.Tab(document.querySelector('#login-tab'));
+      loginTab.show();
+    });
+
+    const loginForm = document.getElementById('loginForm');
+    const loginAlert = document.getElementById('loginAlert');
+    loginForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const email = document.getElementById('loginEmail');
+      const pw = document.getElementById('loginPassword');
+      const users = getUsers();
+      const user = users.find(u=>u.email.toLowerCase()===email.value.trim().toLowerCase() && u.password===pw.value);
+      if(!user){ loginAlert.innerHTML = '<div class="alert alert-danger">Invalid credentials.</div>'; return; }
+      // login success: set current user and redirect to index
+      localStorage.setItem('ev_user', JSON.stringify({ name: user.name, email: user.email }));
+      loginAlert.innerHTML = '<div class="alert alert-success">Login successful. Redirecting…</div>';
+      setTimeout(()=> location.href = 'index.html', 900);
+    });
+
+    document.getElementById('forgotBtn').addEventListener('click', function(){
+      // open mailto for password help
+      window.location.href = 'mailto:abithamizha@gmail.com?subject=Password%20reset%20request&body=Please%20help%20with%20password%20reset.';
+    });
+  </script>
+</body>
+</html>

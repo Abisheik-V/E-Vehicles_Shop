@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Vehicles | Services</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+  :root{ --bg:#071428; --panel:#082a33; --text:#e6f6f5; --muted:#9fc9cc; --accent:#00b894; }
+    *{box-sizing:border-box}
+    body{ margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif }
+    html,body{ overflow-x:hidden }
+    .navbar{ background:#666363 !important }
+    .navbar .nav-link, .navbar .navbar-brand{ color:var(--text) !important; font-weight:600 }
+    .nav-link:hover{ color:var(--accent) !important }
+    .hero{ min-height:36vh; display:grid; place-items:center; text-align:center; background: linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,.55)), url('Assets/Photos/services.jpg') center/cover no-repeat }
+    .hero h1{ font-size:clamp(1.6rem, 3.5vw + 1rem, 3rem); font-weight:800; text-transform:uppercase }
+    .hero p{ color:var(--muted); max-width:60ch; margin:.5rem auto 1.5rem }
+    .section-title{ font-weight:800; letter-spacing:.04em }
+    .card{ background:var(--panel); color:var(--text); border:1px solid #222; border-radius:12px }
+    footer a{ color:#ffffff; text-decoration:none }
+    footer a:hover{ color:var(--accent) }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">E-Vehicles</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="e-vehicles.html">E-Vehicles</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+           <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login/Signup</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container" data-aos="fade-up">
+      <h1>Services</h1>
+      <p>Comprehensive services to keep your electric vehicle running efficiently — from maintenance to fast charging solutions.</p>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-4" data-aos="fade-up">What we offer</h2>
+
+      <div class="row g-4 mb-4">
+        <div class="col-md-4" data-aos="fade-up">
+          <div class="card p-3 h-100">
+            <h5><i class="bi bi-gear-fill"></i> Routine Maintenance</h5>
+            <p class="small text">Scheduled servicing, diagnostics, battery health checks, and firmware updates by certified technicians.</p>
+            <a href="booking.html" class="btn btn-accent btn-sm">Schedule Service</a>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card p-3 h-100">
+            <h5><i class="bi bi-battery-half"></i> Battery & Charging</h5>
+            <p class="small text">Fast charging station installs, home charger setup, and battery replacement programs.</p>
+            <a href="contact.html" class="btn btn-accent btn-sm">Get a Quote</a>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card p-3 h-100">
+            <h5><i class="bi bi-cash-stack"></i> Financing & Insurance</h5>
+            <p class="small text">Flexible financing plans and insurance options tailored for electric vehicles.</p>
+            <a href="contact.html" class="btn btn-accent btn-sm">Apply Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-md-4" data-aos="fade-up">
+          <div class="card p-3 h-100">
+            <h5><i class="bi bi-speedometer2"></i> Performance Tuning</h5>
+            <p class="small text">Authorized upgrades and performance tuning within warranty guidelines to improve range and responsiveness.</p>
+            <a href="services.html" class="btn btn-accent btn-sm">Learn More</a>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card p-3 h-100">
+            <h5><i class="bi bi-truck"></i> Fleet & Commercial</h5>
+            <p class="small text">Fleet procurement, bulk servicing, custom branding and logistics solutions for businesses.</p>
+            <a href="contact.html" class="btn btn-accent btn-sm">Contact Sales</a>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card p-3 h-100">
+            <h5><i class="bi bi-people-fill"></i> Test Rides & Demo</h5>
+            <p class="small text">Book a test ride at our nearest showroom or request an on-site demo.</p>
+            <a href="booking.html" class="btn btn-accent btn-sm">Book Test Ride</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="text-center mt-4" data-aos="fade-up">
+        <h4 class="section-title mb-3">Need help right away?</h4>
+        <p class="small text">Call our support line for emergency assistance or roadside help.</p>
+        <a href="tel:+919500781257" class="btn btn-accent">+91 95007 81257</a>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="pt-5 pb-4 bg-black text-white border-top">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <a class="navbar-brand d-flex align-items-center gap-2 mb-2" href="index.html">
+            <i class="bi bi-motorcycle" aria-hidden="true"></i>
+            Motor<span class="brand-dot">Bikes</span>
+          </a>
+          <p class="small">Licensed E-vehicles dealer. Genuine products. Fast delivery.</p>
+          <div class="d-flex gap-3">
+            <a href="#" aria-label="Twitter" class="fs-5"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Instagram" class="fs-5"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook" class="fs-5"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white">Shop</h6>
+          <ul class="list-unstyled small">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="E-vehicles.html">E-Vehicles</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white">Company</h6>
+          <ul class="list-unstyled small">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-4">
+          <h6 class="text-white">Customer Support</h6>
+          <ul class="list-unstyled small">
+            <li><i class="bi bi-whatsapp"></i> +91 95007 81257</li>
+            <li><i class="bi bi-envelope"></i> abithamizha@gmail.com</li>
+            <li><i class="bi bi-geo-alt"></i> 89, patti street, 3rd cross, Sivakasi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between pt-3 mt-3 border-top small">
+        <span>© <span id="year"></span> E-Vehicles </span>
+        <span> Made with ❤ for Environment Friendly</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true });
+    const y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
